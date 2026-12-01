@@ -12,13 +12,23 @@ import java.util.Objects;
 
 public record MedicalProvider(String name, String ordered, String address, String fax, String email, String notes, String instructions) {
     public MedicalProvider {
-        Objects.requireNonNull(name, "name cannot be null");
-        Objects.requireNonNull(ordered, "ordered cannot be null");
-        Objects.requireNonNull(address, "address cannot be null");
-        Objects.requireNonNull(fax, "fax cannot be null");
-        Objects.requireNonNull(email, "email cannot be null");
-        Objects.requireNonNull(notes, "notes cannot be null");
-        Objects.requireNonNull(instructions, "instructions cannot be null");
+
+        if (name == null || name.isBlank())
+            throw new IllegalArgumentException("Medical Provider name is required.");
+
+        /// Normalize the optional fields below to make sure they are never null
+        if (ordered == null)
+            ordered = "";
+        if (address == null)
+            address = "";
+        if (fax == null)
+            fax = "";
+        if (email == null)
+            email = "";
+        if (notes == null)
+            notes = "";
+        if (instructions == null)
+            instructions = "";
     }
 
     /**

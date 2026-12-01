@@ -12,19 +12,35 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public record Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, String firm, String phase, String phaseDate, String hashtag, List<MedicalProvider> medicalProviders) {
+public record Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, String firm, String phase, String phaseDate, String hashtag, SimpleList<MedicalProvider> medicalProviders) {
    public Client {
-       Objects.requireNonNull(clientID, "clientID cannot be null");
-       Objects.requireNonNull(doa, "doa cannot be null");
-       Objects.requireNonNull(name, "Client name cannot be null");
-       Objects.requireNonNull(dob, "dob cannot be null");
-       Objects.requireNonNull(ssn, "ssn cannot be null");
-       Objects.requireNonNull(address, "address cannot be null");
-       Objects.requireNonNull(followUpDate, "followUpDate cannot be null");
-       Objects.requireNonNull(firm, "firm cannot be null");
-       Objects.requireNonNull(phase, "phase cannot be null");
-       Objects.requireNonNull(phaseDate, "phaseDate cannot be null");
-       Objects.requireNonNull(hashtag, "hashtag cannot be null");
+
+       if (clientID == null || clientID.isBlank())
+           throw new IllegalArgumentException("Client ID is required.");
+       if (doa == null || doa.isBlank())
+           throw new IllegalArgumentException("Date of Accident is required.");
+       if (name == null || name.isBlank())
+           throw new IllegalArgumentException("Client name is required.");
+       if (dob == null || dob.isBlank())
+           throw new IllegalArgumentException("Client date of birth is required.");
+       if (phase == null || phase.isBlank())
+           throw new IllegalArgumentException("Phase type is required.");
+       if (phaseDate == null || phaseDate.isBlank())
+           throw new IllegalArgumentException("Phase date is required.");
+
+       /// Normalize the optional fields below to make sure they are never null
+       if (ssn == null)
+           ssn = "";
+       if (address == null)
+           address = "";
+       if (followUpDate == null)
+           followUpDate = "";
+       if (firm == null)
+           firm = "";
+       if (hashtag == null)
+           hashtag = "";
+       if (medicalProviders == null)
+           medicalProviders = new SimpleArray<>();
 
    }
 
@@ -55,7 +71,7 @@ public record Client(String clientID, String doa, String name, String dob, Strin
     }
 
     /**
-     * toString() method override
+     * toString() method override.
      *
      * @return String
      */
@@ -63,5 +79,28 @@ public record Client(String clientID, String doa, String name, String dob, Strin
     public String toString() {
 
         return name + " DOA: " + doa;
+    }
+
+    /**
+     *Compares two Client objects based on their unique clientID
+     *
+     * @param o   the reference object with which to compare.
+     * @return boolean
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Client other)) return false;
+        return Objects.equals(clientID, other.clientID);
+    }
+
+    /**
+     * Generates hashcode based on clientID
+     *
+     * @return
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(clientID);
     }
 }
