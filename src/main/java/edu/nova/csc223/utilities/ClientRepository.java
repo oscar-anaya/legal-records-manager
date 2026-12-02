@@ -12,9 +12,9 @@
 
 package edu.nova.csc223.utilities;
 
+import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
-import java.util.List;
 
 public interface ClientRepository {
-    List<Client> readReport(String reportName);
+    SimpleList<Client> readReport(String reportName);
 }

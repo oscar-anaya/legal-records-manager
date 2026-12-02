@@ -8,10 +8,10 @@
 
 package edu.nova.csc223;
 
+import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.utilities.ClientRepository;
 import edu.nova.csc223.utilities.ExcelParser;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,13 +26,15 @@ public class ExcelParserTest {
     @Test
     void testReadReport() throws Exception {
         ClientRepository repo = new ExcelParser();
-        List<Client> clientList = repo.readReport("sample report.xlsx");
+        SimpleList<Client> clientList = repo.readReport("sample report.xlsx");
 
         assertNotNull(clientList);
         assertFalse(clientList.isEmpty(), "Parsed client list should not be empty");
 
         // Verify every parsed client has a valid ID and Name
-        for (Client client : clientList) {
+        for (int i = 0; i < clientList.size(); i++) {
+            Client client = clientList.get(i);
+
             assertFalse(client.clientID().isBlank(), "Client ID should not be blank");
             assertFalse(client.name().isBlank(), "Client name should not be blank");
             System.out.println("Client ID: " + client.clientID() + "\nClient name: " + client.name() + "\n");

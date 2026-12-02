@@ -4,16 +4,16 @@
  * Progressive Software Development Project: Legal Records Manager
  *
  * readReport(String) creates a LinkedHashMap with clientID keys in order to parse the Filevine report,
- * but returns an ArrayList since LinkedHashMap is no longer needed as each Client object holds clientID key.
+ * but returns a SimpleArray since LinkedHashMap is no longer needed as each Client object holds clientID key.
  * I will revisit this later in case a LinkedHashMap needs to be returned as the application grows.
  *
  * @author Oscar Anaya
  */
 package edu.nova.csc223.utilities;
 
+import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.models.*;
 import java.io.FileInputStream;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.apache.poi.ss.usermodel.*;
@@ -22,15 +22,15 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 public class ExcelParser implements ClientRepository {
 
     /**
-     * Parses the Filevine report to generate an ArrayList of Client with pending MedicalProvider objects
+     * Parses the Filevine report to generate a SimpleArray of Client with pending MedicalProvider objects
      *
      * @param reportName name of Filevine report to be read. Need to include extension in filename (.xlsx)
      * @return reportArray Array list of Clients each with a list of pending MedicalProvider objects
      */
-    public ArrayList<Client> readReport(String reportName) {
+    public SimpleArray<Client> readReport(String reportName) {
 
         // Declare local variables.
-        ArrayList<Client> reportArray;
+        SimpleArray<Client> reportArray;
         Map<String, Client> clientMap = new LinkedHashMap<>();
 
         try (FileInputStream fis = new FileInputStream("src/main/resources/" + reportName);
@@ -89,7 +89,11 @@ public class ExcelParser implements ClientRepository {
             System.err.println("Report file not found: " + reportName);;
         }
 
-        reportArray = new ArrayList<>(clientMap.values());
+        reportArray = new SimpleArray<>();
+        for (Client c: clientMap.values()) {
+            reportArray.add(c);
+        }
+
         return reportArray;
     }
 

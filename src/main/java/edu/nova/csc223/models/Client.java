@@ -8,11 +8,13 @@
 
 package edu.nova.csc223.models;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
+import edu.nova.csc223.collection.*;
 
-public record Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, String firm, String phase, String phaseDate, String hashtag, SimpleList<MedicalProvider> medicalProviders) {
+public record Client(String clientID, String doa, String name, String dob, String ssn, String address,
+                     String followUpDate, String firm, String phase, String phaseDate, String hashtag,
+                     SimpleList<MedicalProvider> medicalProviders) {
+
    public Client {
 
        if (clientID == null || clientID.isBlank())
@@ -41,14 +43,20 @@ public record Client(String clientID, String doa, String name, String dob, Strin
            hashtag = "";
        if (medicalProviders == null)
            medicalProviders = new SimpleArray<>();
-
+       else {
+           SimpleList<MedicalProvider> medicalProvidersCopy = new SimpleArray<>();
+           for (int i = 0; i < medicalProviders.size(); i++) {
+               medicalProvidersCopy.add(medicalProviders.get(i));
+           }
+           medicalProviders = medicalProvidersCopy;
+       }
    }
 
     /**
      * Overloaded constructor. Created so i can add a List in the main compact constructor and use as a global parameter
      */
     public  Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, String firm, String phase, String phaseDate, String hashtag) {
-        this(clientID, doa, name, dob, ssn, address, followUpDate, firm, phase, phaseDate, hashtag, new ArrayList<>());
+        this(clientID, doa, name, dob, ssn, address, followUpDate, firm, phase, phaseDate, hashtag, new SimpleArray<>());
 
         }
 

@@ -9,12 +9,11 @@
  */
 package edu.nova.csc223;
 
+import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.reports.PrintRawReports;
 import edu.nova.csc223.utilities.ClientRepository;
 import edu.nova.csc223.utilities.ExcelParser;
-
-import java.util.List;
 
 public class StressTestBenchmark {
 
@@ -24,14 +23,14 @@ public class StressTestBenchmark {
        String testReport = "stress report - 250 clients.xlsx";
 
         for(int i = 0; i < 5; i++) {
-            List<Client> clientList = repo.readReport("stress report - 5000 clients.xlsx");
+            SimpleList<Client> clientList = repo.readReport("stress report - 5000 clients.xlsx");
             PrintRawReports.printExcelReport(clientList);
         }
 
         System.out.println("Java Virtual Machine is warmed up");
 
         long pairwiseStart = System.nanoTime();
-        List<Client> clientStressTestList = repo.readReport(testReport);
+        SimpleList<Client> clientStressTestList = repo.readReport(testReport);
         long pairwiseEnd = System.nanoTime();
         String parseTestSeconds = String.format("%.5f", (pairwiseEnd - pairwiseStart) / 1_000_000_000.0) + " seconds";
 

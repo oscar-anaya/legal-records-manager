@@ -8,6 +8,7 @@
 
 package edu.nova.csc223;
 
+import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.reports.PrintRawReports;
 import edu.nova.csc223.utilities.ExcelParser;
@@ -24,7 +25,7 @@ public class Main {
 
         //Base algorithm
         ClientRepository repo = new ExcelParser();
-        List<Client> clientList = repo.readReport("sample report.xlsx");
+        SimpleList<Client> clientList = repo.readReport("sample report.xlsx");
 
         PrintRawReports.printExcelReport(clientList);
 

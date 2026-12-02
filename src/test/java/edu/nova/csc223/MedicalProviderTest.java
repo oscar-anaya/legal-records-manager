@@ -18,16 +18,10 @@ public class MedicalProviderTest {
      * Tests null pointer exception on required fields
      */
     @Test
-    void testNullPointerExceptionOnRequiredFields() {
+    void testIllegalArgumentExceptionOnRequiredFields() {
 
-        assertThrows(NullPointerException.class, () -> new MedicalProvider(null, "date ordered", "provider address",
+        assertThrows(IllegalArgumentException.class, () -> new MedicalProvider(null, "date ordered", "provider address",
                 "provider fax", "provider email", "provider notes", "provider instructions"));
-
-        assertThrows(NullPointerException.class, () -> new MedicalProvider("provider name", "date ordered", null,
-                "provider fax", "provider email", null, "provider instructions"));
-
-        assertThrows(NullPointerException.class, () -> new MedicalProvider("provider name", "date ordered", "provider address",
-                "provider fax", "provider email", "provider notes", null));
 
     }
 

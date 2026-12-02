@@ -8,8 +8,6 @@
 
 package edu.nova.csc223.models;
 
-import java.util.Objects;
-
 public record MedicalProvider(String name, String ordered, String address, String fax, String email, String notes, String instructions) {
     public MedicalProvider {
 

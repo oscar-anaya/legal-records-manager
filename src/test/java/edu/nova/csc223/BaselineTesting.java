@@ -7,6 +7,7 @@
  */
 package edu.nova.csc223;
 
+import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.reports.PrintRawReports;
 import edu.nova.csc223.utilities.ClientRepository;
@@ -30,7 +31,7 @@ public class BaselineTesting {
     @Test
     void testNormalCase() {
 
-        List<Client> clientList = repo.readReport("stress report - 250 clients.xlsx");
+        SimpleList<Client> clientList = repo.readReport("stress report - 250 clients.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertEquals(250, clientList.size());
@@ -44,7 +45,7 @@ public class BaselineTesting {
     @Test
     void testDifferentNormalCase() {
 
-        List<Client> clientList = repo.readReport("sample report.xlsx");
+        SimpleList<Client> clientList = repo.readReport("sample report.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertEquals(8, clientList.size());
@@ -57,7 +58,7 @@ public class BaselineTesting {
     @Test
     void testEmptyInput() {
 
-        List<Client> clientList = repo.readReport("stress report - 0 clients.xlsx");
+        SimpleList<Client> clientList = repo.readReport("stress report - 0 clients.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertEquals(0, clientList.size());
@@ -71,7 +72,7 @@ public class BaselineTesting {
     @Test
     void testSingleItemInput() {
 
-        List<Client> clientList = repo.readReport("stress report - 1 clients.xlsx");
+        SimpleList<Client> clientList = repo.readReport("stress report - 1 clients.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertEquals(1, clientList.size());
@@ -84,7 +85,7 @@ public class BaselineTesting {
     @Test
     void testNoMatchInput() {
 
-        List<Client> clientList = repo.readReport("stress report - all medical records received.xlsx");
+        SimpleList<Client> clientList = repo.readReport("stress report - all medical records received.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertEquals(0, clientList.size());
@@ -96,7 +97,7 @@ public class BaselineTesting {
      */
     @Test
     void testUpperBoundary() {
-    List<Client> clientList = repo.readReport("stress report - 5000 clients.xlsx");
+    SimpleList<Client> clientList = repo.readReport("stress report - 5000 clients.xlsx");
     String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
     assertEquals(5000, clientList.size());
@@ -110,7 +111,7 @@ public class BaselineTesting {
     @Test
     void testInvalidInput() {
 
-        List<Client> clientList = repo.readReport("test invalid report.xlsx");
+        SimpleList<Client> clientList = repo.readReport("test invalid report.xlsx");
         String consoleOutput = captureConsoleOutputFromExcelReport(clientList);
 
         assertNotNull(clientList);
@@ -122,7 +123,7 @@ public class BaselineTesting {
     /**
      * Helper method to run printExcelReport(List) and capture console output
      * */
-    private String captureConsoleOutputFromExcelReport(List<Client> clientList) {
+    private String captureConsoleOutputFromExcelReport(SimpleList<Client> clientList) {
 
         PrintStream originalOut = System.out;
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
