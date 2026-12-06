@@ -37,6 +37,8 @@ public record MedicalProvider(String name, String ordered, String address, Strin
     @Override
     public String toString() {
 
-        return name;
+        String output = "Date ordered:" + ordered + "\n" + address + "\nFax: " + fax + "\nEmail: "+ email + "\n";
+
+        return output;
     }
 }

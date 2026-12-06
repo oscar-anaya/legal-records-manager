@@ -79,6 +79,17 @@ public record Client(String clientID, String doa, String name, String dob, Strin
     }
 
     /**
+     * Removes a medical provider object from the Client
+     * @return MedicalProvider object.
+     */
+    public MedicalProvider removeMedProvider(int index) {
+        if (medicalProviders.size() <= 1) {
+            throw new IllegalStateException("A client must retain at least one pending medical provider. Proceed to remove Client instead.");
+        }
+        return medicalProviders.remove(index);
+    }
+
+    /**
      * toString() method override.
      *
      * @return String
