@@ -10,7 +10,7 @@ package edu.nova.csc223;
 
 import edu.nova.csc223.models.MedicalProvider;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MedicalProviderTest {
 
@@ -26,11 +26,18 @@ public class MedicalProviderTest {
     }
 
     /**
-     * Tests a null provider won't be added to CLient
+     * Tests to make sure the null fields get normalized to an empty string. and also tests the toString() method
      */
     @Test
-    void testNullProviderIsNotAddedToClient() {
+    void testToStringAndNullFields() {
+        MedicalProvider provider = new MedicalProvider("Patient First", "01/15/2025",
+                "PatientFirst\n123 Elden St\nHerndon, VA", null, null, null, null);
 
+        assertEquals("", provider.fax());
+        assertEquals("", provider.email());
+        assertEquals("", provider.notes());
+        assertEquals("", provider.instructions());
+        assertTrue(provider.toString().contains("Date ordered: 01/15/2025"));
+        assertTrue(provider.toString().contains("123 Elden St\nHerndon, VA"));
     }
-
 }
