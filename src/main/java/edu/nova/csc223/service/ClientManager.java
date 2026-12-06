@@ -6,6 +6,7 @@
  * @author Oscar Anaya
  *
  * ClientManager manages the active sequence of Client records in memory
+ * //TODO: NEED TO IMPLEMENT SEARCH NAME, AND ALSO SORT METHODS
  */
 
 package edu.nova.csc223.service;
