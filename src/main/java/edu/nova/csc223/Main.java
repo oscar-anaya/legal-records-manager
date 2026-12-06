@@ -11,9 +11,8 @@ package edu.nova.csc223;
 import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.reports.PrintRawReports;
-import edu.nova.csc223.utilities.ExcelParser;
 import edu.nova.csc223.utilities.ClientRepository;
-import java.util.List;
+import edu.nova.csc223.utilities.ExcelParser;
 
 public class Main {
     public static void main(String[] args) {
@@ -32,5 +31,5 @@ public class Main {
         //Base algorithm. Same as above
         //PrintRawReports.printExcelReport(new ExcelParser().readReport("sample report.xlsx"));
 
-    }
+        }
     }

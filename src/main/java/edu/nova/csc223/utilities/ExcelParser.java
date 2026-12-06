@@ -10,7 +10,6 @@
  * @author Oscar Anaya
  */
 package edu.nova.csc223.utilities;
-
 import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.models.*;
 import java.io.FileInputStream;
