@@ -6,7 +6,7 @@
  * @author Oscar Anaya
  *
  * ClientManager manages the active sequence of Client records in memory
- * //TODO: NEED TO IMPLEMENT SEARCH NAME, AND ALSO SORT METHODS
+ * //TODO: NEED TO IMPLEMENT SORT METHODS
  */
 
 package edu.nova.csc223.service;
@@ -56,6 +56,7 @@ public class ClientManager {
 
     /**
      * Returns a Client object from the specified sequence
+     * @throws IndexOutOfBoundsException if index is out of bounds
       * @param index int
      * @return Client
      */
@@ -64,7 +65,8 @@ public class ClientManager {
         }
 
     /**
-     * Removes Client object at the specified index
+     * Removes Client object at the specified index c
+     * @throws IndexOutOfBoundsException if index is out of bounds
      * @param index int
      * @return Client
      */
@@ -77,10 +79,23 @@ public class ClientManager {
      * @param name
      * @return SimpleArray
      */
-    public SimpleArray searchClientName(String name) {
-        //TODO: Method needs to be implemented
-        return null;
-    }
+    public SimpleArray<Client> searchClientName(String name) {
+
+            if (name == null || name.isBlank()) {
+                throw new IllegalArgumentException("Client's name cannot be null or blank.");
+            }
+
+            SimpleArray<Client> searchClientList = new SimpleArray<>();
+            String query = name.trim().toLowerCase();
+
+            for (int i = 0; i < clientList.size(); i++) {
+                Client currentClient = clientList.get(i);
+                if (currentClient.name().toLowerCase().contains(query)) {
+                    searchClientList.add(currentClient);
+                }
+            }
+            return searchClientList;
+        }
 
     /**
      * Returns number of active Client objects in the sequence

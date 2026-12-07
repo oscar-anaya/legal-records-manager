@@ -6,11 +6,12 @@
  * @author Oscar Anaya
  * <p>
  * ConsoleDriver runs the application on the console
- * //TODO: sortClientList(), searchClient(), clientMenu(): print letters
+ * //TODO: sortClientList(),  clientMenu(): print letters
  *
  */
 package edu.nova.csc223.controllers;
 
+import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
 import edu.nova.csc223.models.MedicalProvider;
@@ -82,20 +83,7 @@ public class ConsoleController {
     }
 
     /**
-     * 2. Sorts client list by name, phase date or medical provider count.
-     */
-    public static void sortClientList() {
-        //Validate sequence size: sequence must not be empty
-        if (sequence.getClientCount() == 0) {
-            System.out.println("Client list is empty.");
-            return;
-        }
-        System.out.println("Sorting Client list:");
-        //TODO: COMPLETE METHOD NEXT MODULE
-    }
-
-    /**
-     * 3.
+     * 2.
      */
     public static void clientDetails() {
 
@@ -115,10 +103,53 @@ public class ConsoleController {
     }
 
     /**
-     * 4. I will implement at a later module
+     * 3. Search sequence for matching client names and display the result
      */
     public static void searchClient() {
-        //TODO: COMPLETE NEXT MODULE
+        if (sequence.getClientCount() == 0) {
+            System.out.println("Client list is empty.");
+            return;
+        }
+
+        System.out.print("Enter client name to search: ");
+        String userSearch = scanText();
+        SimpleArray<Client> searchList = sequence.searchClientName(userSearch);
+
+        if (searchList.isEmpty()) {
+            System.out.println(userSearch + " not found in the Client list.");
+            return;
+        }
+
+        System.out.println("\nFound " + searchList.size() + " matching client(s):");
+        System.out.println(String.format("%-4s %-24s %-19s %-11s %-15s %-11s", "", "Client", "|Phase", "|Phase Date", "|Count of Meds", "|Task Due Date"));
+
+        for (int i = 0; i < searchList.size(); i++) {
+            Client searchClient = searchList.get(i);
+            int searchClientIndex = 0;
+
+            for (int j = 0; j < sequence.getClientCount(); j++) {
+                if (sequence.getClient(j).equals(searchClient)) {
+                    searchClientIndex = j;
+                    break;
+                }
+            }
+            System.out.println(String.format("%-4s %-25s %-19s %-11s %-15s %-11s",
+                    searchClientIndex + 1, searchClient.name(), searchClient.phase(), searchClient.phaseDate(), searchClient.getNumMedItems(), searchClient.followUpDate()));
+        }
+    }
+
+
+    /**
+     * 4. Sorts client list by name, phase date or medical provider count.
+     */
+    public static void sortClientList() {
+        //Validate sequence size: sequence must not be empty
+        if (sequence.getClientCount() == 0) {
+            System.out.println("Client list is empty.");
+            return;
+        }
+        System.out.println("Sorting Client list:");
+        //TODO: COMPLETE METHOD NEXT MODULE
     }
 
     /**
