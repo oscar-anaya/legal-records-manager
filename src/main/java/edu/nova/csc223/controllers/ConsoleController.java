@@ -14,7 +14,9 @@ package edu.nova.csc223.controllers;
 import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
+import edu.nova.csc223.models.Firm;
 import edu.nova.csc223.models.MedicalProvider;
+import edu.nova.csc223.models.Phase;
 import edu.nova.csc223.service.ClientManager;
 import edu.nova.csc223.utilities.ClientRepository;
 import edu.nova.csc223.utilities.ExcelParser;
@@ -22,16 +24,14 @@ import edu.nova.csc223.utilities.ExcelParser;
 import java.util.Scanner;
 
 public class ConsoleController {
-    private static Scanner scnr = new Scanner(System.in);
-    private static ClientManager sequence = new ClientManager();
-    private static final String[] VALID_PHASES = new String[]{"Records & Bills", "In Treatment *R&B", "Demand*R&B", "Litigation*R&B"};
-    private static final String[] VALID_FIRMS = new String[]{"Lawfty", "LM Law"};
+    private Scanner scnr;
+    private ClientManager sequence = new ClientManager();
 
     /**
      * Main method. Prompts user to run a command inside a loop
      * @param reportName
      */
-    public static void runApp(String reportName) {
+    public void runApp(String reportName) {
         ClientRepository repo = new ExcelParser();
         SimpleList<Client> clientList = repo.readReport(reportName);
 
@@ -71,7 +71,7 @@ public class ConsoleController {
     /**
      * 1. Displays list of Clients
      */
-    public static void displayClientList() {
+    public void displayClientList() {
         System.out.println(sequence.getClientCount() + " Total Clients:");
 
         System.out.println("\n" + String.format("%-4s %-24s %-19s %-11s %-15s %-11s", "", "Client", "|Phase","|Phase Date", "|Count of Meds", "|Task Due Date"));
@@ -85,7 +85,7 @@ public class ConsoleController {
     /**
      * 2.
      */
-    public static void clientDetails() {
+    public void clientDetails() {
 
         //Validate sequence size: sequence must not be empty
         if (sequence.getClientCount() == 0) {
@@ -105,7 +105,7 @@ public class ConsoleController {
     /**
      * 3. Search sequence for matching client names and display the result
      */
-    public static void searchClient() {
+    public void searchClient() {
         if (sequence.getClientCount() == 0) {
             System.out.println("Client list is empty.");
             return;
@@ -142,7 +142,7 @@ public class ConsoleController {
     /**
      * 4. Sorts client list by name, phase date or medical provider count.
      */
-    public static void sortClientList() {
+    public void sortClientList() {
         //Validate sequence size: sequence must not be empty
         if (sequence.getClientCount() == 0) {
             System.out.println("Client list is empty.");
@@ -155,7 +155,7 @@ public class ConsoleController {
     /**
      * 5. Adds a new Client to the list
      */
-    public static void addNewClient() {
+    public void addNewClient() {
         System.out.println("Please enter information for the new client:");
 
         try {
@@ -199,7 +199,7 @@ public class ConsoleController {
     /**
      * 6. Removes a client from the list
      */
-    public static void removeClient() {
+    public void removeClient() {
 
         //Validate sequence size: sequence must not be empty
         if (sequence.getClientCount() == 0) {
@@ -219,7 +219,7 @@ public class ConsoleController {
     /**
      * Sub-menu for Client details. Update medical providers, print letter.
      */
-    public static void clientMenu(Client client) {
+    public void clientMenu(Client client) {
 
         while (true) {
             System.out.println("\n=== Client: " + client.name() + " ===\nDate of Incident: " + client.doa() + "\n");
@@ -266,7 +266,7 @@ public class ConsoleController {
      * Add medical providers for new and existing Clients
      * @param client
      */
-    public static void addMedicalProviders(Client client) {
+    public void addMedicalProviders(Client client) {
 
         while (true) {
             System.out.print("Do you want to add a new Medical Provider for " + client.name() + "? (Y/N): ");
@@ -325,7 +325,7 @@ public class ConsoleController {
      * Helper method to validate user input for fields that contains required text
      * @return userInput
      */
-    private static String scanText(){
+    private String scanText(){
 
         while (true) {
 
@@ -342,7 +342,7 @@ public class ConsoleController {
      * @param dateRequired boolean - True if date is required
      * @return String date
      */
-    private static String scanDate(boolean dateRequired) {
+    private String scanDate(boolean dateRequired) {
 
         while (true) {
             String userInput = scnr.nextLine().trim();
@@ -360,7 +360,7 @@ public class ConsoleController {
      * Helper method to validate ssn from user input
      * @return userInput
      */
-    private static String scanSSN() {
+    private String scanSSN() {
         while (true) {
             String userInput = scnr.nextLine().trim();
             if (userInput.isEmpty()) {
@@ -377,7 +377,7 @@ public class ConsoleController {
      * Helper method to validate phone number or fax from user input
      * @return userInput
      */
-    private static String scanTel() {
+    private String scanTel() {
         while (true) {
             String userInput = scnr.nextLine().trim();
             if (userInput.isEmpty()) {
@@ -391,32 +391,32 @@ public class ConsoleController {
     }
 
     /**
-     * Helper method to scan Phase.  Compares to
-     * @return Strign userInput
+     * Helper method to scan and validate the Phase name.
+     * @return String userInput
      */
-    private static String scanPhase() {
+    private Phase scanPhase() {
         while (true) {
             String userInput = scnr.nextLine().trim();
-            for (int i = 0; i < VALID_PHASES.length; i++){
-                if (userInput.equals(VALID_PHASES[i]))
-                    return userInput;
+            try {
+                return Phase.fromValue(userInput);
+            } catch (IllegalArgumentException e) {
+                System.out.print("Invalid Phase. Please enter Records & Bills, In Treatment *R&B, Demand*R&B or Litigation*R&B: ");
             }
-            System.out.print("Invalid Phase. Please enter Records & Bills, In Treatment *R&B, Demand*R&B or Litigation*R&B: ");
         }
     }
 
     /**
-     * Helper method to scan the Law firm name. Compares to String[] VALID_FIRMS
+     * Helper method to scan and validate the Law firm name.
      * @return String userInput
      */
-    private static String scanLawFirm() {
+    private Firm scanLawFirm() {
         while (true) {
             String userInput = scnr.nextLine().trim();
-            for (int i = 0; i < VALID_FIRMS.length; i++) {
-                if (userInput.equals(VALID_FIRMS[i]))
-                    return userInput;
-            }
+            try {
+                return Firm.fromValue(userInput);
+            } catch (IllegalArgumentException e) {
             System.out.print("Invalid Law Firm. Please enter Lawfty or LM Law: ");
+        }
         }
     }
 
@@ -424,7 +424,7 @@ public class ConsoleController {
      * Helper method to enter Hashtags, if any. Enter when done
      * @return userInput
      */
-    private static String scanHashtag() {
+    private String scanHashtag() {
         String hashtagString = "";
         String userInput = scnr.nextLine().trim();
 
@@ -447,7 +447,7 @@ public class ConsoleController {
      * Helper method to get a valid user int input for Client index or menu. Argument is size of menu or Client list
      * @return int index
      */
-    public static int scanUserInt(int listSize){
+    public int scanUserInt(int listSize){
 
         while (true) {
 
