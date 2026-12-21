@@ -19,7 +19,7 @@ import java.nio.file.Path;
 
 public class TaskManager {
     private final SimpleDeque<Task> taskList;
-    private static final String TASKS_SAVE_FILE = "data/taskList.dat";
+    private static final String TASKS_SAVE_FILE = "taskList.dat";
     private int taskIDCounter = 1;
 
     /**

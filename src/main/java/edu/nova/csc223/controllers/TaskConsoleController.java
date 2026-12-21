@@ -53,10 +53,17 @@ public class TaskConsoleController {
 
             if (taskManager.taskCount() < 1)
                 System.out.println("\nNo pending tasks at this moment.\n");
-            else
-                System.out.println("\nCurrent task is " + taskManager.viewTask().toString() +
-                        " for " + clientManager.searchClientByID(taskManager.viewTask().clientID()).name() + ".\n" +
-                        "There are " + taskManager.taskCount() + " pending tasks at this moment.\n");
+            else {
+                Client client = clientManager.searchClientByID(taskManager.viewTask().clientID());
+                if (client != null) {
+                    System.out.println("\nCurrent task is " + taskManager.viewTask().toString() +
+                            " for " + client.name() + ".\n" +
+                            "There are " + taskManager.taskCount() + " pending tasks at this moment.\n");                }
+                else
+                    System.out.println("\nCurrent task is " + taskManager.viewTask().toString() +
+                            " for Client ID# " + taskManager.viewTask().clientID() + ". Client not found.\n" +
+                            "There are " + taskManager.taskCount() + " pending tasks at this moment.\n");
+            }
 
             System.out.println("Please enter a choice: \n" +
                     "A. Enter a new task. \n" +

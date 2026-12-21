@@ -33,6 +33,10 @@ public enum Phase {
      */
     public static Phase fromValue(String phaseInput) {
 
+        if (phaseInput == null || phaseInput.isBlank()) {
+            throw new IllegalArgumentException("Phase cannot be null or blank.");
+        }
+
         Phase[] phases = values();
 
         for (int i = 0; i < phases.length; i++)

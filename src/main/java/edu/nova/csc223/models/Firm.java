@@ -31,6 +31,10 @@ public enum Firm {
      */
     public static Firm fromValue(String firmInput) {
 
+        if (firmInput == null || firmInput.isBlank()) {
+            return EMPTY;
+        }
+
         Firm[] firms = values();
 
         for (int i = 0; i < firms.length; i++)
