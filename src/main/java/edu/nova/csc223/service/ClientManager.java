@@ -125,4 +125,21 @@ public class ClientManager {
     public void sortByMedCount(){
         //TODO: Method needs to be implemented
     }
+
+    /**
+     * Helper method to search a Client by their unique clientID.
+     * @param clientID the ID to search for
+     * @return Client match, or null if not found
+     */
+    public Client searchClientByID(String clientID) {
+        if (clientID == null || clientID.isBlank()) {
+            return null;
+        }
+        for (int i = 0; i < clientList.size(); i++) {
+            if (clientList.get(i).clientID().equals(clientID)) {
+                return clientList.get(i);
+            }
+        }
+        return null;
+    }
 }

@@ -58,9 +58,10 @@ public class ConsoleController {
                     "4. Sort Client list\n" +
                     "5. Add new client\n" +
                     "6. Remove client\n" +
-                    "7. Exit\n");
+                    "7. Open the Task Manager\n" +
+                    "8. Exit\n");
 
-           int userResponse = scanUserInt(7);
+           int userResponse = scanUserInt(8);
 
             switch (userResponse) {
                 case 1 -> displayClientList();
@@ -69,7 +70,8 @@ public class ConsoleController {
                 case 4 -> sortClientList();
                 case 5 -> addNewClient();
                 case 6 -> removeClient();
-                case 7 -> {
+                case 7 -> taskConsoleController.run();
+                case 8 -> {
                     System.out.println("Exiting...");
                     runMainLoop = false;
                 }
