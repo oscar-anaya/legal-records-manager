@@ -12,7 +12,7 @@ import java.util.Objects;
 import edu.nova.csc223.collection.*;
 
 public record Client(String clientID, String doa, String name, String dob, String ssn, String address,
-                     String followUpDate, String firm, String phase, String phaseDate, String hashtag,
+                     String followUpDate, Firm firm, Phase phase, String phaseDate, String hashtag,
                      SimpleList<MedicalProvider> medicalProviders) {
 
    public Client {
@@ -25,8 +25,8 @@ public record Client(String clientID, String doa, String name, String dob, Strin
            throw new IllegalArgumentException("Client name is required.");
        if (dob == null || dob.isBlank())
            throw new IllegalArgumentException("Client date of birth is required.");
-       if (phase == null || phase.isBlank())
-           throw new IllegalArgumentException("Phase type is required.");
+       if (phase == null)
+           throw new IllegalArgumentException("Phase cannot be null.");
        if (phaseDate == null || phaseDate.isBlank())
            throw new IllegalArgumentException("Phase date is required.");
 
@@ -38,7 +38,7 @@ public record Client(String clientID, String doa, String name, String dob, Strin
        if (followUpDate == null)
            followUpDate = "";
        if (firm == null)
-           firm = "";
+           firm = Firm.EMPTY;
        if (hashtag == null)
            hashtag = "";
        if (medicalProviders == null)
@@ -55,7 +55,7 @@ public record Client(String clientID, String doa, String name, String dob, Strin
     /**
      * Overloaded constructor. Created so i can add a List in the main compact constructor and use as a global parameter
      */
-    public  Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, String firm, String phase, String phaseDate, String hashtag) {
+    public  Client(String clientID, String doa, String name, String dob, String ssn, String address, String followUpDate, Firm firm, Phase phase, String phaseDate, String hashtag) {
         this(clientID, doa, name, dob, ssn, address, followUpDate, firm, phase, phaseDate, hashtag, new SimpleArray<>());
 
         }

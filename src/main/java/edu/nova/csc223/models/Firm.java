@@ -11,7 +11,8 @@ package edu.nova.csc223.models;
 
 public enum Firm {
     LAWFTY("Lawfty"),
-    LM_LAW("LM Law");
+    LM_LAW("LM Law"),
+    EMPTY("");
 
     private final String value;
 

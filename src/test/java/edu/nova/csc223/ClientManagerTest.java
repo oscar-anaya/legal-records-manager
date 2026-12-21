@@ -11,6 +11,8 @@ package edu.nova.csc223;
 import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
+import edu.nova.csc223.models.Firm;
+import edu.nova.csc223.models.Phase;
 import edu.nova.csc223.models.MedicalProvider;
 import edu.nova.csc223.service.ClientManager;
 import org.junit.jupiter.api.Test;
@@ -27,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
          */
         private Client createSampleClient(String id, String name) {
             Client client = new Client(id, "01/15/2025", name, "12/14/1987", "123-45-6789",
-                    name + "\n123 Elden St\nHerndon, VA", "02/01/2025", "Lawfty", "Records & Bills", "01/15/2026", "#BigCase");
+                    name + "\n123 Elden St\nHerndon, VA", "02/01/2025", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "01/15/2026", "#BigCase");
             client.addMedProvider(new MedicalProvider("Patient First", "01/21/2026",
                     "Patient First\n123 Alabama Dr\nHerndon, VA", "555-555-5555", "email@yahoo.com", "", ""));
             return client;

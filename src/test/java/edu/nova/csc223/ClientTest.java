@@ -11,11 +11,12 @@ package edu.nova.csc223;
 import edu.nova.csc223.collection.SimpleArray;
 import edu.nova.csc223.collection.SimpleList;
 import edu.nova.csc223.models.Client;
+import edu.nova.csc223.models.Firm;
 import edu.nova.csc223.models.MedicalProvider;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
+
+import edu.nova.csc223.models.Phase;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,7 +30,7 @@ public class ClientTest {
     @Test
     void testAddMedProvider() {
         Client client = new Client("clientID", "doa", "client name", "dob","ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", "hashtag", new SimpleArray<>());
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", new SimpleArray<>());
 
         assertEquals(0, client.getNumMedItems());
 
@@ -51,7 +52,7 @@ public class ClientTest {
         originalProviderList.add(firstProvider);
 
         Client client = new Client("clientID", "doa", "client name", "dob","ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", "hashtag", originalProviderList);
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", originalProviderList);
 
         client.addMedProvider(new MedicalProvider("provider 2 name", "date ordered", "provider 2 address",
                 "provider 2 fax", "provider 2 email", "provider 2 notes", "provider 2 instructions"));
@@ -66,16 +67,16 @@ public class ClientTest {
     void testIllegalArgumentExceptionOnRequiredFields() {
         assertThrows(IllegalArgumentException.class, () -> new Client(
                 null, "doa", "client name", "dob","ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", "hashtag", new SimpleArray<>()));
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", new SimpleArray<>()));
 
         assertThrows(IllegalArgumentException.class, () -> new Client(
                 "clientID", "doa", null, "dob","ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", "hashtag", new SimpleArray<>()));
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", new SimpleArray<>()));
 
         //hashtag field now accepts null value but is normalised to empty string instead of throwing exception
         Client clientWithNullHashtag = new Client(
                 "clientID", "doa", "client name", "dob", "ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", null, new SimpleArray<>());
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", null, new SimpleArray<>());
         assertEquals("", clientWithNullHashtag.hashtag());
     }
 
@@ -91,7 +92,7 @@ public class ClientTest {
         for(int i = 0; i < 5000; i++) {
 
             Client client = new Client("clientID" + " " + i, "doa", "client name", "dob", "ssn", "address",
-                    "followUpDate", "law firm", "phase", "phaseDate", "hashtag", new SimpleArray<>());
+                    "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", new SimpleArray<>());
 
             for (int j = 0; j < 100; j++) {
                 MedicalProvider provider = new MedicalProvider("provider name", "date ordered", "provider address",
@@ -116,7 +117,7 @@ public class ClientTest {
     void testNullProviderIsNotAddedToClient() {
 
         Client client = new Client("clientID", "doa", "client name", "dob","ssn", "address",
-                "followUpDate", "law firm", "phase", "phaseDate", "hashtag", new SimpleArray<>());
+                "followUpDate", Firm.fromValue("Lawfty"), Phase.fromValue("Records & Bills"), "phaseDate", "hashtag", new SimpleArray<>());
 
         assertThrows(NullPointerException.class, () -> client.addMedProvider(null));
 

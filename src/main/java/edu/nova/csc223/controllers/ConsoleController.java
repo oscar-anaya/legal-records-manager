@@ -24,10 +24,20 @@ import edu.nova.csc223.utilities.ExcelParser;
 import java.util.Scanner;
 
 public class ConsoleController {
-    private Scanner scnr;
-    private ClientManager sequence = new ClientManager();
+    private final ClientManager clientManager;
+    private final TaskConsoleController taskConsoleController;
+    private final Scanner scnr;
 
     /**
+     * ConsoleController constructor
+     */
+    public ConsoleController(ClientManager clientManager, TaskConsoleController taskConsoleController, Scanner scnr) {
+        this.clientManager = clientManager;
+        this.taskConsoleController = taskConsoleController;
+        this.scnr = scnr;
+    }
+
+        /**
      * Main method. Prompts user to run a command inside a loop
      * @param reportName
      */
@@ -35,7 +45,7 @@ public class ConsoleController {
         ClientRepository repo = new ExcelParser();
         SimpleList<Client> clientList = repo.readReport(reportName);
 
-        sequence.loadNewSequence(clientList);
+        clientManager.loadNewSequence(clientList);
         System.out.println("...Client sequence has been loaded.");
         boolean runMainLoop = true;
 
@@ -72,48 +82,48 @@ public class ConsoleController {
      * 1. Displays list of Clients
      */
     public void displayClientList() {
-        System.out.println(sequence.getClientCount() + " Total Clients:");
+        System.out.println(clientManager.getClientCount() + " Total Clients:");
 
         System.out.println("\n" + String.format("%-4s %-24s %-19s %-11s %-15s %-11s", "", "Client", "|Phase","|Phase Date", "|Count of Meds", "|Task Due Date"));
 
-        for (int i = 0; i < sequence.getClientCount(); i++) {
-            Client client = sequence.getClient(i);
+        for (int i = 0; i < clientManager.getClientCount(); i++) {
+            Client client = clientManager.getClient(i);
             System.out.println(String.format("%-4s %-25s %-19s %-11s %-15s %-11s", i + 1, client.name(), client.phase(), client.phaseDate(), client.getNumMedItems(), client.followUpDate()));
         }
     }
 
     /**
-     * 2.
+     * 2. Opens the Client submenu
      */
     public void clientDetails() {
 
-        //Validate sequence size: sequence must not be empty
-        if (sequence.getClientCount() == 0) {
+        //Validate clientManager size: clientManager must not be empty
+        if (clientManager.getClientCount() == 0) {
             System.out.println("Client list is empty.");
             return;
         }
         else
             System.out.println("Enter number of the client to open details: ");
 
-        int userResponse = scanUserInt(sequence.getClientCount());
+        int userResponse = scanUserInt(clientManager.getClientCount());
 
-        Client client = sequence.getClient(userResponse - 1);
+        Client client = clientManager.getClient(userResponse - 1);
 
         clientMenu(client);
     }
 
     /**
-     * 3. Search sequence for matching client names and display the result
+     * 3. Search clientManager for matching client names and display the result
      */
     public void searchClient() {
-        if (sequence.getClientCount() == 0) {
+        if (clientManager.getClientCount() == 0) {
             System.out.println("Client list is empty.");
             return;
         }
 
         System.out.print("Enter client name to search: ");
         String userSearch = scanText();
-        SimpleArray<Client> searchList = sequence.searchClientName(userSearch);
+        SimpleArray<Client> searchList = clientManager.searchClientName(userSearch);
 
         if (searchList.isEmpty()) {
             System.out.println(userSearch + " not found in the Client list.");
@@ -127,8 +137,8 @@ public class ConsoleController {
             Client searchClient = searchList.get(i);
             int searchClientIndex = 0;
 
-            for (int j = 0; j < sequence.getClientCount(); j++) {
-                if (sequence.getClient(j).equals(searchClient)) {
+            for (int j = 0; j < clientManager.getClientCount(); j++) {
+                if (clientManager.getClient(j).equals(searchClient)) {
                     searchClientIndex = j;
                     break;
                 }
@@ -143,8 +153,8 @@ public class ConsoleController {
      * 4. Sorts client list by name, phase date or medical provider count.
      */
     public void sortClientList() {
-        //Validate sequence size: sequence must not be empty
-        if (sequence.getClientCount() == 0) {
+        //Validate clientManager size: clientManager must not be empty
+        if (clientManager.getClientCount() == 0) {
             System.out.println("Client list is empty.");
             return;
         }
@@ -170,7 +180,7 @@ public class ConsoleController {
             System.out.print("Social Security Number, or Enter if none: ");
             String ssn = scanSSN();
             System.out.print("Phase type(Records & Bills, In Treatment *R&B, Demand*R&B, Litigation*R&B): ");
-            String phase = scanPhase();
+            Phase phase = scanPhase();
             System.out.print("Phase Date: ");
             String phaseDate = scanDate(true);
             System.out.print("Address Line 1 (Street): ");
@@ -180,7 +190,7 @@ public class ConsoleController {
             System.out.print("Enter Follow-up date, or Enter if none: ");
             String followUpDate = scanDate(false);
             System.out.print("Enter Law Firm (LM Law or Lawfty): ");
-            String lawFirm = scanLawFirm();
+            Firm lawFirm = scanLawFirm();
             System.out.print("First Hashtag (or Enter if none): #");
             String hashtag = scanHashtag();
 
@@ -188,8 +198,8 @@ public class ConsoleController {
 
             addMedicalProviders(newClient);
 
-            sequence.addClient(newClient);
-            System.out.println("Added client: " + newClient.name() + ". Total clients: " + sequence.getClientCount());
+            clientManager.addClient(newClient);
+            System.out.println("Added client: " + newClient.name() + ". Total clients: " + clientManager.getClientCount());
 
         } catch (IllegalArgumentException e) {
             System.out.println("Could not add client: " + e.getMessage());
@@ -201,17 +211,17 @@ public class ConsoleController {
      */
     public void removeClient() {
 
-        //Validate sequence size: sequence must not be empty
-        if (sequence.getClientCount() == 0) {
+        //Validate clientManager size: clientManager must not be empty
+        if (clientManager.getClientCount() == 0) {
             System.out.println("Client list is empty.");
             return;
         }
         else
             System.out.println("Enter number of the client to be removed: ");
 
-        int userResponse = scanUserInt(sequence.getClientCount());
+        int userResponse = scanUserInt(clientManager.getClientCount());
 
-        Client client = sequence.removeClient(userResponse - 1);
+        Client client = clientManager.removeClient(userResponse - 1);
 
         System.out.println("Removed client: " + client.name());
     }

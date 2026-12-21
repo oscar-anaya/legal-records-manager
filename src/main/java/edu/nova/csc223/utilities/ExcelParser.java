@@ -61,8 +61,8 @@ public class ExcelParser implements ClientRepository {
                             getCellValue(row.getCell(5)), // SSN
                             getCellValue(row.getCell(6)), // Address
                             getCellValue(row.getCell(7)), // Follow-up Task
-                            getCellValue(row.getCell(8)), // Firm Name
-                            getCellValue(row.getCell(9)), // Project Phase
+                            Firm.fromValue(getCellValue(row.getCell(8))), // Firm Name
+                            Phase.fromValue(getCellValue(row.getCell(9))), // Project Phase
                             getCellValue(row.getCell(10)), // Phase Date
                             getCellValue(row.getCell(11)) // Hashtag
                     );
